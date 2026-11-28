@@ -5,7 +5,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
 FROM node:24-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20 AS runtime
-LABEL org.opencontainers.image.source="https://github.com/ikaran34/turiba-devops-labs"
+LABEL org.opencontainers.image.source="https://github.com/zaidh2003/turiba-devops-labs"
 ENV NODE_ENV=production PORT=5000
 WORKDIR /app
 COPY --from=deps --chown=node:node /app/node_modules ./node_modules
