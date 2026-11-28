@@ -1,5 +1,4 @@
 // Runs in your browser. It calls the API at the address below.
-
 const API = '/api/todos';
 const list = document.getElementById('list');
 const statusLine = document.getElementById('status');
