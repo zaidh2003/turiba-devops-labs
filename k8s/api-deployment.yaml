@@ -13,8 +13,31 @@ spec:
       labels:
         app: api
     spec:
+      initContainers:
+        - name: wait-for-db
+          image: postgres:17-alpine
+          envFrom:
+            - configMapRef:
+                name: app-config
+          command:
+            - sh
+            - -c
+            - |
+              until pg_isready -h "$DB_HOST" -p "$DB_PORT"; do
+                echo "waiting for $DB_HOST:$DB_PORT"
+                sleep 2
+              done
       containers:
         - name: api
           image: ghcr.io/zaidh2003/turiba-devops-labs/api:0.2.0
           ports:
             - containerPort: 5000
+          envFrom:
+            - configMapRef:
+                name: app-config
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-secret
+                  key: password
