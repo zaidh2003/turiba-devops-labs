@@ -36,6 +36,19 @@ spec:
                 secretKeyRef:
                   name: db-secret
                   key: password
+          readinessProbe:
+            exec:
+              command: [pg_isready, -h, localhost, -U, todo, -d, todo]
+          livenessProbe:
+            exec:
+              command: [pg_isready, -h, localhost, -U, todo, -d, todo]
+            initialDelaySeconds: 30
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
           volumeMounts:
             - name: data
               mountPath: /var/lib/postgresql/data

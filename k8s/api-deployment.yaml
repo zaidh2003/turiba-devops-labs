@@ -41,3 +41,18 @@ spec:
                 secretKeyRef:
                   name: db-secret
                   key: password
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 5000
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 5000
+            initialDelaySeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 128Mi
