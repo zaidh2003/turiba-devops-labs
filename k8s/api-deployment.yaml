@@ -15,6 +15,6 @@ spec:
     spec:
       containers:
         - name: api
-          image: ghcr.io/zaidh2003/turiba-devops-labs/api:0.2.O
+          image: ghcr.io/zaidh2003/turiba-devops-labs/api:0.2.0
           ports:
             - containerPort: 5000
