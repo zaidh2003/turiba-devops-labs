@@ -44,7 +44,7 @@ spec:
           readinessProbe:
             httpGet:
               path: /healthz
-              port: 5001
+              port: 5000
           livenessProbe:
             httpGet:
               path: /healthz
