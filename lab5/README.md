@@ -39,11 +39,11 @@ graph-lint ──────────────────┘
 
 ## 3 · Red PR
 
-- Red PR (URL): ____
-- The test that failed, with Expected and Received (copied): ____
-- The cause line from "On failure: the API log" (copied): ____
-- The merge box while it was red (the text, copied): ____
-- Which commit did the red check test: your branch alone, or your branch merged with `main`? How do you know? ____
+- Red PR (URL): https://github.com/zaidh2003/turiba-devops-labs/pull/19
+- The test that failed, with Expected and Received (copied): `✕ DELETE with an id that is not a number answers 404 (4 ms)`, `Expected: 404`, `Received: 500`
+- The cause line from "On failure: the API log" (copied): `DELETE /api/todos/abc failed: invalid input syntax for type integer: "abc"`
+- The merge box while it was red (the text, copied): `Repository rule violations found. Required status check "integration" is failing.` (the merge was refused; `mergeable_state` was `blocked`; `image` was skipped)
+- Which commit did the red check test: your branch alone, or your branch merged with `main`? How do you know? The `pull_request` run tests GitHub's temporary merge of my branch into `main` (`refs/pull/19/merge`), not my branch alone, so a conflict or a change on `main` would show up in the check
 
 ## 4 · Answers
 
