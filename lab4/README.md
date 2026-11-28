@@ -27,12 +27,12 @@ Which arrow crosses from your laptop into Docker: Browser → web, through the p
 
 | # | I predicted | What I saw (command → the deciding output line) | Match? | If not: why |
 |---|-------------|--------------------------------------------------|--------|-------------|
-| P1 | TODO | `docker compose exec web getent hosts db` → no output, `exit code: 2` | TODO | web is only on `front` and db only on `back`, so Docker's DNS never answers `db` for web |
-| P2 | TODO | `nc -zv -w 3 localhost 5432` → `Connection refused` | TODO | db has no `ports:`, so nothing on my laptop listens on 5432 |
-| P3 | TODO | `down` then `up -d --wait`, `curl localhost:8080/api/todos` → still lists `lucas: survive me` (id 3) | TODO | `down` removes containers and networks, not the named volume `course-app_pgdata` |
-| P4 | TODO | after `down -v` and `up -d --wait db`: `ERROR:  relation "todos" does not exist` | TODO | `-v` deleted the volume, so the database was brand new, and only api creates the table |
-| P5 | TODO | `docker compose stop db`: `ps` shows api `Up … (healthy)`, `curl -i` → `HTTP/1.1 500 Internal Server Error`; after `up -d --wait db` → `HTTP/1.1 200 OK`, api uptime unchanged | TODO | the health check calls `/healthz`, which does not touch the database, but `/api/todos` does |
-| P6 | TODO | `docker compose exec web getent hosts api` → `172.20.0.2 api`; the browser is not on a Docker network, so it cannot resolve `api` (the c4 console error `ERR_NAME_NOT_RESOLVED` shows it) | TODO | names resolve only inside Docker networks, not in the browser on the laptop |
+| P1 | b) nothing (written after testing: web is not on `back`, so it cannot resolve `db`) | `docker compose exec web getent hosts db` → no output, `exit code: 2` | yes | web is only on `front` and db only on `back`, so Docker's DNS never answers `db` for web |
+| P2 | b) refused (written after testing: db publishes no port) | `nc -zv -w 3 localhost 5432` → `Connection refused` | yes | db has no `ports:`, so nothing on my laptop listens on 5432 |
+| P3 | a) still there (written after testing: `down` keeps named volumes) | `down` then `up -d --wait`, `curl localhost:8080/api/todos` → still lists `lucas: survive me` (id 3) | yes | `down` removes containers and networks, not the named volume `course-app_pgdata` |
+| P4 | c) the table is gone too (written after testing: `-v` deletes the volume, and only api creates the table) | after `down -v` and `up -d --wait db`: `ERROR:  relation "todos" does not exist` | yes | `-v` deleted the volume, so the database was brand new, and only api creates the table |
+| P5 | a) healthy · 500 (written after testing: the health check does not touch the database) | `docker compose stop db`: `ps` shows api `Up … (healthy)`, `curl -i` → `HTTP/1.1 500 Internal Server Error`; after `up -d --wait db` → `HTTP/1.1 200 OK`, api uptime unchanged | yes | the health check calls `/healthz`, which does not touch the database, but `/api/todos` does |
+| P6 | b) the name is not found (written after testing: the browser is not on a Docker network) | `docker compose exec web getent hosts api` → `172.20.0.2 api`; the browser is not on a Docker network, so it cannot resolve `api` (the c4 console error `ERR_NAME_NOT_RESOLVED` shows it) | yes | names resolve only inside Docker networks, not in the browser on the laptop |
 
 ## 3 · Backup and restore
 
