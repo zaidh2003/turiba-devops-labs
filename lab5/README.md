@@ -35,7 +35,7 @@ graph-lint ──────────────────┘
 - My lint findings, and how I fixed them (fixed, not silenced): none, `npm run lint` printed no problems
 - Part 2 pull request (URL): https://github.com/zaidh2003/turiba-devops-labs/pull/18
 - Part 3: will the PR run push an image? I predicted no, a PR only builds (written after the run). What happened: the `image` job on the PR ran with `push` false and skipped the GHCR login, so nothing was pushed
-- My image on GHCR, from the `main` run: `ghcr.io/____/turiba-devops-labs/api:____`
+- My image on GHCR, from the `main` run: `ghcr.io/zaidh2003/turiba-devops-labs/api:81a17ba0beaea205c33c1ee0c5137cfd9cb5231a`
 
 ## 3 · Red PR
 
@@ -47,10 +47,10 @@ graph-lint ──────────────────┘
 
 ## 4 · Answers
 
-**A1.** ____
+**A1.** With `break: build` the jobs were: `graph-lint: success`, `graph-build: failure`, `graph-test: skipped`, `graph-package: skipped`, `graph-report: success`. `graph-test` needs `graph-build`, and `graph-package` needs `graph-test`, so the failure was passed down the graph and both were skipped. `graph-lint` has no `needs`, so it ran anyway. `graph-report` still ran because it has `if: always()`, which replaces the default rule "run only if everything before succeeded".
 
-**A2.** ____
+**A2.** Every job runs on a fresh machine, so files are not shared between jobs. `graph-test` has a step that downloads the artifact `build.txt` that `graph-build` uploaded, and `graph-package` has no such step, so it printed `build.txt: not here`. A `actions/download-artifact` step in `graph-package` would make it find the file.
 
-**A3.** ____
+**A3.** In the integration job the steps run directly on the runner VM, and the PostgreSQL service publishes port 5432 to it, so the database is at `localhost`. In Lab 4 the API runs in a container on a Compose network, where Docker's DNS resolves the service name `db`, and `localhost` would be the API container itself. If the job ran in a container (`container: node:24-alpine`), the steps would be inside a container on the service's network, and the host would be the service label `db`.
 
-**A4.** ____
+**A4.** In PR #19 the required check `integration` failed (`Expected: 404`, `Received: 500`). It tested GitHub's temporary merge of my branch into `main`, not my branch alone. The ruleset stopped the merge: GitHub answered `Required status check "integration" is failing`. `image` was skipped because it needs `lint`, `unit` and `integration`. On my Part 2 PR the `image` job ran but did not push, because the login step and `push:` only apply to the `push` event, which happens on `main`; a PR only builds amd64.
