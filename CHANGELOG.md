@@ -10,4 +10,5 @@ All notable changes to this repository, newest first. The format follows [Keep a
 - `.gitignore` rules for editor, OS and test-coverage files
 - `GET /healthz` documented in `api/README.md`
 - `docker compose up` starts the web front, the API and PostgreSQL with one command
+- Pull request template in `.github/pull_request_template.md` (Lab 3)
 
