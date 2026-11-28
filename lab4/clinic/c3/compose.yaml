@@ -25,7 +25,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    networks: [front,back]
+    networks: [front, back]
 
   db:
     image: postgres:17-alpine
