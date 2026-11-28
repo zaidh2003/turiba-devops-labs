@@ -2,4 +2,4 @@ api:
   image:
     repository: ghcr.io/zaidh2003/turiba-devops-labs/api
     tag: "0.2.0"
-  replicaCount: 3
+  replicas: 3
