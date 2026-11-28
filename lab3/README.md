@@ -13,13 +13,16 @@
 Output of `ssh -T git@github.com` (or `gh auth status`):
 
 ```text
-(pending: output from my laptop)
+Hi zaidh2003! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
 Output of `git remote -v`:
 
 ```text
-(pending: output from my laptop)
+origin  git@github.com:zaidh2003/turiba-devops-labs.git (fetch)
+origin  git@github.com:zaidh2003/turiba-devops-labs.git (push)
+upstream        https://github.com/mleitass/turiba-devops-labs.git (fetch)
+upstream        https://github.com/mleitass/turiba-devops-labs.git (push)
 ```
 
 ## Part 2 · Playground
