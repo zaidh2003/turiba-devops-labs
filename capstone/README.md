@@ -100,7 +100,7 @@ I claim **Minimum plus T1 and T2** (Target, without T3).
 | **M6** No secrets in Git | The `gitleaks` job on every PR; the Secret is made by a command or by OpenTofu; `.env`, state files and kubeconfigs are ignored ([`infra/.gitignore`](https://github.com/zaidh2003/turiba-devops-labs/blob/main/infra/.gitignore)) |
 | **M7** This file | `capstone/README.md` |
 | **T1** Infrastructure as code | [`infra/`](https://github.com/zaidh2003/turiba-devops-labs/tree/main/infra) ([PR #39](https://github.com/zaidh2003/turiba-devops-labs/pull/39), [#41](https://github.com/zaidh2003/turiba-devops-labs/pull/41)): `tofu apply` made the cluster and installed the chart in 1m41s, and `tofu plan` right after said "No changes" |
-| **T2** Security gates | [PR #42](https://github.com/zaidh2003/turiba-devops-labs/pull/42): a `gitleaks` job, a Trivy scan in `image` before the push (it found three CRITICAL `perl-base` CVEs with a fix, which I patched in `api/Dockerfile`), every action pinned to a full commit SHA with its version in a comment, and [`dependabot.yml`](https://github.com/zaidh2003/turiba-devops-labs/blob/main/.github/dependabot.yml) |
+| **T2** Security gates | The ruleset [`protect-main`](https://github.com/zaidh2003/turiba-devops-labs/rules/25423886) now requires `gitleaks` next to the four other checks. [PR #42](https://github.com/zaidh2003/turiba-devops-labs/pull/42): a `gitleaks` job, a Trivy scan in `image` before the push (it found three CRITICAL `perl-base` CVEs with a fix, which I patched in `api/Dockerfile`), every action pinned to a full commit SHA with its version in a comment, and [`dependabot.yml`](https://github.com/zaidh2003/turiba-devops-labs/blob/main/.github/dependabot.yml) |
 
 ## When it breaks
 
@@ -118,7 +118,6 @@ Two more I saw: `helm upgrade` with an image tag that doesn't exist says "deploy
 - **No extension** (Excellent).
 - **`k8s/` is gone.** The Lab 9 brief says to move the manifests into the chart and delete `k8s/`; the capstone brief says not to delete `k8s/`. I followed the Lab 9 brief, so the Mission 7 and 8 checks that read `k8s/` can no longer find it. The same files are in `charts/course-app/templates/`.
 - **Mission 10 is partly done.** `infra/` works and is in `main`, but my change/drift/rebuild and break-fix parts and `lab10/README.md` are not finished.
-- The `gitleaks` job runs on every PR and on `main`, but I have not yet added it to the required checks of my ruleset (that is a setting in the GitHub UI).
 - Dependabot is configured and enabled, but I have not handled a Dependabot pull request yet.
 - Compose keeps its database volume between runs. After I changed the password in `.env`, the API answered `internal error` until I ran `docker compose down -v`.
 - Some write-ups contain predictions that I wrote after the run, and they say so ("written after the run").
