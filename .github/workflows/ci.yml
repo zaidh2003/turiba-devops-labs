@@ -156,6 +156,13 @@ jobs:
             docker logs smoke
             exit 1
           fi
+      - name: Scan the image with Trivy (CRITICAL with a fix fails the job)
+        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:${{ github.sha }}
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
       - name: Build, and push from main only
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
