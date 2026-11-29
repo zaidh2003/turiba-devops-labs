@@ -4,7 +4,7 @@ The course todo app, from a commit to a running cluster: Compose on my laptop, C
 
 ## Run it from zero
 
-Tested on 29 Nov 2026 in a new folder, with no kind cluster and nothing on port 8080, on Windows 11 with WSL (Ubuntu) and Docker Desktop. <!-- TODO-confirm-test -->
+Tested on 29 Nov 2026 in a new folder cloned from GitHub, with no kind cluster and nothing on port 8080, on Windows 11 with WSL (Ubuntu) and Docker Desktop. The cluster part (steps 3–5) took about 5 minutes, of which `tofu apply` was 2m54s.
 
 **You need:** Docker, kind, kubectl, Helm and OpenTofu (the course setup).
 
@@ -15,6 +15,7 @@ cd turiba-devops-labs
 
 # 2 · The whole app on this laptop, with Compose
 cp .env.example .env                 # then put your own password in .env: DB_PASSWORD=...
+docker compose down -v               # only if you ran this app before: an old database volume keeps the old password
 docker compose up -d --build --wait
 docker compose ps                    # db, api and web are running
 curl -s -X POST -H 'Content-Type: application/json' -d '{"title":"hello"}' localhost:8080/api/todos
@@ -117,7 +118,9 @@ Two more I saw: `helm upgrade` with an image tag that doesn't exist says "deploy
 - **No extension** (Excellent).
 - **`k8s/` is gone.** The Lab 9 brief says to move the manifests into the chart and delete `k8s/`; the capstone brief says not to delete `k8s/`. I followed the Lab 9 brief, so the Mission 7 and 8 checks that read `k8s/` can no longer find it. The same files are in `charts/course-app/templates/`.
 - **Mission 10 is partly done.** `infra/` works and is in `main`, but my change/drift/rebuild and break-fix parts and `lab10/README.md` are not finished.
-- <!-- TODO-confirm-gitleaks-required --> `gitleaks` required check and Dependabot: see below.
+- The `gitleaks` job runs on every PR and on `main`, but I have not yet added it to the required checks of my ruleset (that is a setting in the GitHub UI).
+- Dependabot is configured and enabled, but I have not handled a Dependabot pull request yet.
+- Compose keeps its database volume between runs. After I changed the password in `.env`, the API answered `internal error` until I ran `docker compose down -v`.
 - Some write-ups contain predictions that I wrote after the run, and they say so ("written after the run").
 
 ## AI use
