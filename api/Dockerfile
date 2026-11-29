@@ -8,6 +8,10 @@ FROM node:24-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7
 LABEL org.opencontainers.image.source="https://github.com/zaidh2003/turiba-devops-labs"
 ENV NODE_ENV=production PORT=5000
 WORKDIR /app
+# Trivy: perl-base in the base image has CRITICAL CVEs fixed in 5.36.0-7+deb12u4
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade perl-base \
+    && rm -rf /var/lib/apt/lists/*
 COPY --from=deps --chown=node:node /app/node_modules ./node_modules
 COPY --chown=node:node . .
 USER node
